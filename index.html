@@ -40,58 +40,68 @@
     <!-- Toast Notifications Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
-    <!-- BARRA DE NAVEGACIÓN SUPERIOR Y SWITCH DE 3 MODOS -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR RESPONSIVA Y SWITCH DE 5 MODOS -->
     <header class="sticky top-0 z-40 bg-[#090d16]/95 backdrop-blur-md border-b border-cyan-500/20">
-        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-            <!-- Branding y Contexto Activo -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-pink-500/20 border border-cyan-400/40 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.15)]">
-                    <i data-lucide="layers-3" class="w-5 h-5 text-cyan-400"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                        <span class="text-lg sm:text-xl font-bold text-white tracking-tight">
-                            Academia <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-pink-500">Laboral B2B</span>
-                        </span>
-                        <span id="active-mode-pill" class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                            Modo: Academia Trabajador
-                        </span>
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-col gap-3">
+            <!-- Fila Superior: Branding + Botones Rápidos -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-pink-500/20 border border-cyan-400/40 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.15)] shrink-0">
+                        <i data-lucide="layers-3" class="w-5 h-5 text-cyan-400"></i>
                     </div>
-                    <p class="text-[11px] text-slate-400">Estado Sincronizado en Tiempo Real &bull; Microaprendizaje 90s+, Cumplimiento Legal y Franquicia SENCE Chile</p>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-base sm:text-xl font-bold text-white tracking-tight truncate">
+                                Academia <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-pink-500">Laboral B2B</span>
+                            </span>
+                            <span id="active-mode-pill" class="hidden md:inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                Modo: Academia Trabajador
+                            </span>
+                        </div>
+                        <p class="hidden sm:block text-[11px] text-slate-400 truncate">Microaprendizaje 90s+, Cumplimiento Legal y Franquicia SENCE Chile</p>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción Rápida (Responsivos) -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button onclick="openWorkerLoginModal()" title="Cambiar trabajador o empresa activa en sesión" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/35 text-xs font-semibold text-cyan-300 transition-colors cursor-pointer">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Cambiar Trabajador</span>
+                        <span class="sm:hidden">Usuario</span>
+                    </button>
+
+                    <button onclick="resetDemoState()" title="Restaurar datos iniciales de demostración" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#101624] hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden md:inline">Reset</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Selector de 3 Modos + Reset Demo -->
-            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5">
-                <div class="bg-[#101624] p-1 rounded-xl border border-slate-800 flex items-center gap-1 flex-wrap shadow-inner">
-                    <button id="btn-mode-worker" onclick="switchMode('worker')" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-600 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-pointer">
-                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <!-- Fila Inferior: Menú Principal Adaptable y Deslizable en Móviles -->
+            <nav aria-label="Navegación Principal" class="w-full overflow-x-auto pb-0.5">
+                <div class="bg-[#101624] p-1 rounded-xl border border-slate-800 grid grid-cols-2 sm:flex sm:items-center gap-1 shadow-inner min-w-full sm:w-max">
+                    <button id="btn-mode-worker" onclick="switchMode('worker')" class="flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-600 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-pointer whitespace-nowrap">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i>
                         <span>Academia Trabajador</span>
                     </button>
-                    <button id="btn-mode-control" onclick="switchMode('control')" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer">
-                        <i data-lucide="radar" class="w-4 h-4 text-cyan-400"></i>
-                        <span>Torre de Control Gerencial</span>
+                    <button id="btn-mode-control" onclick="switchMode('control')" class="flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
+                        <i data-lucide="radar" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                        <span>Torre de Control</span>
                     </button>
-                    <button id="btn-mode-studio" onclick="switchMode('studio')" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer">
-                        <i data-lucide="clapperboard" class="w-4 h-4 text-pink-400"></i>
-                        <span>Studio &amp; Diagnóstico DNC</span>
+                    <button id="btn-mode-studio" onclick="switchMode('studio')" class="flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
+                        <i data-lucide="clapperboard" class="w-4 h-4 text-pink-400 shrink-0"></i>
+                        <span>Studio &amp; DNC</span>
                     </button>
-                    <button id="btn-mode-hr" onclick="switchMode('hr')" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer">
-                        <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
-                        <span>Ficha Trabajadores &amp; ERP</span>
+                    <button id="btn-mode-hr" onclick="switchMode('hr')" class="flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <span>Ficha &amp; ERP</span>
+                    </button>
+                    <button id="btn-mode-guide" onclick="switchMode('guide')" class="col-span-2 sm:col-span-1 flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
+                        <i data-lucide="book-open" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                        <span>Tutorial / Guía</span>
                     </button>
                 </div>
-
-                <button onclick="openWorkerLoginModal()" title="Cambiar trabajador o empresa activa en sesión" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/35 text-xs font-semibold text-cyan-300 transition-colors cursor-pointer">
-                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-                    <span>Cambiar Trabajador</span>
-                </button>
-
-                <button onclick="resetDemoState()" title="Restaurar datos iniciales de demostración" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#101624] hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">Reset</span>
-                </button>
-            </div>
+            </nav>
         </div>
     </header>
 
@@ -633,17 +643,17 @@
                         <input id="search-worker" type="text" oninput="renderAuditTable()" placeholder="Buscar Nombre o RUT..." class="w-full bg-[#090d16] border border-slate-700 focus:border-cyan-400 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none">
                     </div>
 
-                    <div class="flex items-center bg-[#090d16] p-1 rounded-xl border border-slate-800">
-                        <button onclick="setAuditStatusFilter('ALL')" id="aud-ALL" class="aud-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 cursor-pointer">
+                    <div class="flex items-center bg-[#090d16] p-1 rounded-xl border border-slate-800 overflow-x-auto">
+                        <button onclick="setAuditStatusFilter('ALL')" id="aud-ALL" class="aud-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 cursor-pointer whitespace-nowrap">
                             Todos
                         </button>
-                        <button onclick="setAuditStatusFilter('Aprobado')" id="aud-Aprobado" class="aud-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer">
+                        <button onclick="setAuditStatusFilter('Aprobado')" id="aud-Aprobado" class="aud-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer whitespace-nowrap">
                             Aprobados
                         </button>
-                        <button onclick="setAuditStatusFilter('En Curso')" id="aud-En Curso" class="aud-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer">
+                        <button onclick="setAuditStatusFilter('En Curso')" id="aud-En Curso" class="aud-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer whitespace-nowrap">
                             En Curso
                         </button>
-                        <button onclick="setAuditStatusFilter('Vencido')" id="aud-Vencido" class="aud-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer">
+                        <button onclick="setAuditStatusFilter('Vencido')" id="aud-Vencido" class="aud-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer whitespace-nowrap">
                             Vencidos
                         </button>
                     </div>
@@ -677,7 +687,7 @@
         <!-- Cabecera Studio & DNC -->
         <section class="bg-[#101624] rounded-2xl p-5 border border-pink-500/30 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-lg">
             <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-500/40 flex items-center justify-center text-pink-400">
+                <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-500/40 flex items-center justify-center text-pink-400 shrink-0">
                     <i data-lucide="clapperboard" class="w-6 h-6"></i>
                 </div>
                 <div>
@@ -686,7 +696,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 bg-[#090d16] p-1 rounded-xl border border-slate-800">
+            <div class="flex items-center gap-2 bg-[#090d16] p-1 rounded-xl border border-slate-800 self-start lg:self-auto">
                 <button onclick="switchStudioTab('builder')" id="studio-tab-builder" class="px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/40 cursor-pointer">
                     Constructor de Cursos
                 </button>
@@ -756,7 +766,7 @@
             </div>
 
             <div class="lg:col-span-8 space-y-4">
-                <div class="flex items-center justify-between bg-[#101624] p-4 rounded-2xl border border-pink-500/25">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#101624] p-4 rounded-2xl border border-pink-500/25">
                     <div>
                         <h2 class="text-sm font-bold uppercase tracking-wider text-pink-400 flex items-center gap-2">
                             <i data-lucide="layers" class="w-4 h-4"></i>
@@ -764,7 +774,7 @@
                         </h2>
                         <p class="text-xs text-slate-400 mt-0.5">Agrega tantos módulos como requiera el curso.</p>
                     </div>
-                    <button type="button" onclick="addAdminModule()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 font-bold text-xs cursor-pointer">
+                    <button type="button" onclick="addAdminModule()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 font-bold text-xs cursor-pointer self-start sm:self-auto">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span>Agregar Módulo</span>
                     </button>
@@ -801,15 +811,15 @@
                 <div class="space-y-2.5 pt-2">
                     <span class="block text-xs font-bold uppercase tracking-wider text-pink-400">Brechas Detectadas en la Empresa</span>
                     <label class="flex items-center gap-3 p-3 rounded-xl bg-[#090d16] border border-slate-800 cursor-pointer">
-                        <input id="dnc-gap-karin" type="checkbox" checked onchange="evaluateDNC()" class="accent-pink-500 w-4 h-4">
+                        <input id="dnc-gap-karin" type="checkbox" checked onchange="evaluateDNC()" class="accent-pink-500 w-4 h-4 shrink-0">
                         <span class="text-xs text-slate-200">Cumplimiento Ley Karin (21.643) y protocolos de prevención de acoso/violencia</span>
                     </label>
                     <label class="flex items-center gap-3 p-3 rounded-xl bg-[#090d16] border border-slate-800 cursor-pointer">
-                        <input id="dnc-gap-safety" type="checkbox" checked onchange="evaluateDNC()" class="accent-cyan-400 w-4 h-4">
+                        <input id="dnc-gap-safety" type="checkbox" checked onchange="evaluateDNC()" class="accent-cyan-400 w-4 h-4 shrink-0">
                         <span class="text-xs text-slate-200">Seguridad en faena, uso correcto de EPP y prevención de riesgos laborales</span>
                     </label>
                     <label class="flex items-center gap-3 p-3 rounded-xl bg-[#090d16] border border-slate-800 cursor-pointer">
-                        <input id="dnc-gap-custom" type="checkbox" onchange="evaluateDNC()" class="accent-cyan-400 w-4 h-4">
+                        <input id="dnc-gap-custom" type="checkbox" onchange="evaluateDNC()" class="accent-cyan-400 w-4 h-4 shrink-0">
                         <span class="text-xs text-slate-200">Atención al cliente, comunicación efectiva y habilidades blandas</span>
                     </label>
                 </div>
@@ -972,7 +982,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                         <div>
                             <label for="hr-hiredate" class="block text-xs font-medium text-slate-300 mb-1">Fecha Ingreso *</label>
                             <input id="hr-hiredate" type="date" value="2025-03-01" required class="w-full bg-[#090d16] border border-slate-700 focus:border-pink-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
@@ -1004,10 +1014,10 @@
             <!-- Columna Derecha (5 cols): Parametrización Contable y Códigos ERP -->
             <div class="lg:col-span-5 flex flex-col justify-between bg-[#101624] rounded-2xl p-5 border border-emerald-500/35 space-y-4 shadow-xl">
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
                         <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
                             <i data-lucide="calculator" class="w-4 h-4"></i>
-                            3. Centro de Costos y Códigos Contables ERP
+                            3. Centro de Costos y Códigos ERP
                         </h2>
                         <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px] font-bold">LINK CONTABILIDAD</span>
                     </div>
@@ -1069,7 +1079,7 @@
                     </div>
 
                     <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#090d16] border border-emerald-500/25 cursor-pointer">
-                        <input id="hr-set-active-session" type="checkbox" checked class="accent-emerald-400 w-4 h-4">
+                        <input id="hr-set-active-session" type="checkbox" checked class="accent-emerald-400 w-4 h-4 shrink-0">
                         <span class="text-xs text-slate-200">Activar este trabajador inmediatamente en la <strong>Academia Trabajador</strong></span>
                     </label>
                 </div>
@@ -1118,6 +1128,242 @@
                     <tbody id="hr-directory-tbody" class="divide-y divide-slate-800/70 text-xs"></tbody>
                 </table>
             </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODO 5: TUTORIAL INTERACTIVO Y GUÍA PASO A PASO (RESPONSIVO)          -->
+    <!-- ===================================================================== -->
+    <main id="mode-guide" class="hidden flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Cabecera Hero del Tutorial -->
+        <section class="bg-gradient-to-br from-[#101624] via-[#131b2e] to-[#1c1026] rounded-2xl p-5 sm:p-7 border border-amber-400/35 shadow-xl space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="space-y-1.5 max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                        Manual de Uso Paso a Paso
+                    </span>
+                    <h1 class="text-xl sm:text-3xl font-black text-white tracking-tight">
+                        Cómo usar la <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-amber-300 to-pink-400">Academia Laboral B2B</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Guía práctica en lenguaje claro para trabajadores, jefaturas, encargados de RR.HH., Prevención de Riesgos y Contabilidad. Selecciona tu perfil o recorre los pasos para dominar toda la plataforma.
+                    </p>
+                </div>
+
+                <!-- Buscador rápido dentro del tutorial -->
+                <div class="w-full lg:w-80 shrink-0">
+                    <label for="guide-search-input" class="block text-[11px] font-semibold uppercase tracking-wider text-amber-300 mb-1">Buscar en la guía</label>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5"></i>
+                        <input id="guide-search-input" type="text" oninput="filterGuideCards()" placeholder="Ej: Ley Karin, QR, Centro de Costos..." class="w-full bg-[#090d16] border border-slate-700 focus:border-amber-400 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector de Perfil Responsivo -->
+            <div class="pt-3 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="setGuideRoleFilter('ALL')" id="grole-ALL" class="grole-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40 whitespace-nowrap cursor-pointer">
+                    Todos los Perfiles (6)
+                </button>
+                <button onclick="setGuideRoleFilter('worker')" id="grole-worker" class="grole-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-[#090d16] text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer">
+                    1. Trabajadores
+                </button>
+                <button onclick="setGuideRoleFilter('control')" id="grole-control" class="grole-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-[#090d16] text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer">
+                    2. RR.HH. y Gerencia
+                </button>
+                <button onclick="setGuideRoleFilter('studio')" id="grole-studio" class="grole-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-[#090d16] text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer">
+                    3. Studio y DNC
+                </button>
+                <button onclick="setGuideRoleFilter('hr')" id="grole-hr" class="grole-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-[#090d16] text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer">
+                    4. Contabilidad y ERP
+                </button>
+            </div>
+        </section>
+
+        <!-- Grid de Tarjetas del Tutorial -->
+        <section id="guide-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+            <!-- Tarjeta 1: Visión General -->
+            <article data-role="worker control studio hr" class="guide-card bg-[#101624] rounded-2xl p-5 sm:p-6 border border-cyan-500/25 space-y-4 shadow-lg flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold uppercase">Paso 0 • Visión General</span>
+                        <span class="text-xs text-slate-400">Para todos los usuarios</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">¿Cómo funciona la plataforma unificada?</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Todo lo que ocurre en un módulo actualiza automáticamente a los demás en tiempo real:
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5 bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <span><strong class="text-white">Academia Trabajador:</strong> Aula virtual para inscribirse, responder Pre-Test, ver videos de 90s+ y aprobar el Post-Test.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <span><strong class="text-white">Torre de Control:</strong> Panel ejecutivo con KPIs, gráficos Pre vs. Post, semáforo por área y auditoría DT / SENCE.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <span><strong class="text-white">Studio &amp; Ficha ERP:</strong> Fábrica de cursos modulares, diagnóstico DNC y registro contable con Centro de Costos.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex justify-end">
+                    <button onclick="openWorkerLoginModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 text-xs font-bold cursor-pointer">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                        <span>Probar Cambio de Trabajador</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 2: Guía Trabajadores -->
+            <article data-role="worker" class="guide-card bg-[#101624] rounded-2xl p-5 sm:p-6 border border-cyan-500/30 space-y-4 shadow-lg flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold uppercase">Perfil 1 • Trabajadores</span>
+                        <span class="text-xs text-cyan-300 font-semibold">5 pasos simples</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">Cómo tomar, aprobar y certificar un curso</h2>
+                    <ol class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-cyan-300">1. Verifica tu empresa y RUT:</strong> Revisa la tarjeta superior con tus iniciales. Si entras con otro usuario, pulsa <em>"Cambiar Trabajador"</em>.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-cyan-300">2. Inscríbete o continúa:</strong> Filtra por categoría y haz clic en <em>"Inscribirse al Curso"</em> o <em>"Continuar Módulos"</em>.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-cyan-300">3. Pre-Test &rarr; Video 90s+ &rarr; Post-Test:</strong> Responde el diagnóstico inicial, mira el video con subtítulos (o usa <em>"Simular Fin"</em> en demos) y aprueba el Post-Test con mínimo <strong class="text-white">70%</strong>.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-cyan-300">4. Envía y descarga tu Certificado QR:</strong> Al completar todos los módulos, pulsa <em>"Finalizar y Enviar Resultados"</em>.
+                        </li>
+                    </ol>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex justify-end">
+                    <button onclick="switchMode('worker')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-600 text-slate-950 text-xs font-bold cursor-pointer">
+                        <span>Ir a Academia Trabajador</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 3: Guía Torre de Control -->
+            <article data-role="control" class="guide-card bg-[#101624] rounded-2xl p-5 sm:p-6 border border-pink-500/30 space-y-4 shadow-lg flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-300 border border-pink-500/30 text-[11px] font-bold uppercase">Perfil 2 • RR.HH. y Gerencia</span>
+                        <span class="text-xs text-pink-300 font-semibold">KPIs y Auditoría DT</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">Control de gestión, brecha Pre/Post y SENCE</h2>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-pink-300">Filtros en vivo:</strong> Segmenta indicadores por <em>Empresa Cliente, Centro de Costos, Sucursal, Área y Periodo</em>.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-pink-300">Brecha Aprendizaje Cerrada (KPI Estrella):</strong> Demuestra cuánto subió el conocimiento real comparando nota Pre-Test vs. Post-Test.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-pink-300">Franquicia SENCE y Alertas Legales:</strong> Visualiza el ahorro estimado en CLP y detecta pendientes en <em>Ley Karin (21.643)</em> o seguridad.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-pink-300">Auditoría Individual:</strong> Busca por Nombre, RUT o Código Interno y abre el certificado QR ante fiscalizaciones.
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex justify-end">
+                    <button onclick="switchMode('control')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-pink-500 text-white text-xs font-bold cursor-pointer">
+                        <span>Abrir Torre de Control</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 4: Guía Studio y DNC -->
+            <article data-role="studio" class="guide-card bg-[#101624] rounded-2xl p-5 sm:p-6 border border-pink-500/25 space-y-4 shadow-lg flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-300 border border-pink-500/30 text-[11px] font-bold uppercase">Perfil 3 • Studio &amp; DNC</span>
+                        <span class="text-xs text-slate-400">Contenidos a medida</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">Crear cursos modulares y Diagnóstico DNC</h2>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-cyan-300">Constructor Modular:</strong> Define título, categoría, empresa destino (general o exclusiva) y código SENCE.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-cyan-300">Múltiples Módulos:</strong> Usa <em>"+ Agregar Módulo"</em> para estructurar cápsulas de 90s o más con sus propias preguntas Pre y Post.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-cyan-300">Diagnóstico DNC:</strong> Ingresa dotación y tramo SENCE (100%, 50% o 15%) para calcular franquicia en CLP y activar la malla sugerida.
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex justify-end">
+                    <button onclick="switchMode('studio')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40 text-xs font-bold cursor-pointer">
+                        <span>Ir a Studio &amp; DNC</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 5: Guía Contabilidad y ERP -->
+            <article data-role="hr" class="guide-card bg-[#101624] rounded-2xl p-5 sm:p-6 border border-emerald-500/30 space-y-4 shadow-lg flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold uppercase">Perfil 4 • Contabilidad &amp; ERP</span>
+                        <span class="text-xs text-emerald-300 font-semibold">Centro de Costos</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">Alta de trabajadores con enlace contable</h2>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-emerald-300">Ficha Completa:</strong> Registra empresa empleadora, RUT, cargo, sucursal, contrato, jefatura y tramo franquicia SENCE.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-emerald-300">Imputación Contable:</strong> Asocia <em>Código Interno (EMP-XXXX)</em>, <em>Centro de Costos (CC-XXX)</em>, <em>Cuenta de Gasto</em> y <em>Cuenta Activo SENCE</em>.
+                        </li>
+                        <li class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-emerald-300">Exportación ERP:</strong> Descarga la nómina maestra en <strong>CSV Contabilidad</strong> (Excel/Softland/Defontana) o <strong>Payload JSON API</strong>.
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex justify-end">
+                    <button onclick="switchMode('hr')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold cursor-pointer">
+                        <span>Ir a Ficha &amp; ERP</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Tarjeta 6: Recorrido Express de 2 Minutos -->
+            <article data-role="worker control studio hr" class="guide-card bg-gradient-to-br from-[#101624] to-[#0d1926] rounded-2xl p-5 sm:p-6 border border-amber-400/35 space-y-4 shadow-lg flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/35 text-[11px] font-bold uppercase">Demo Express • 2 Minutos</span>
+                        <span class="text-xs text-amber-300 font-semibold">Ciclo Completo</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">Prueba todo el flujo conectado ahora mismo</h2>
+                    <div class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <p class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-amber-300">1.</strong> En <strong>Ficha &amp; ERP</strong>, crea un trabajador nuevo asignándole un Centro de Costos y guarda con la sesión activa marcada.
+                        </p>
+                        <p class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-amber-300">2.</strong> En <strong>Academia Trabajador</strong>, entra al curso <em>Ley Karin</em>, responde el Pre-Test, pulsa <em>"Simular Fin"</em> en el video, aprueba el Post-Test y envía resultados.
+                        </p>
+                        <p class="bg-[#090d16] p-3 rounded-xl border border-slate-800">
+                            <strong class="text-amber-300">3.</strong> Abre <strong>Torre de Control</strong> y verifica su registro con RUT, Código Interno, Centro de Costos y Certificado QR.
+                        </p>
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex justify-end">
+                    <button onclick="switchMode('hr')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 text-xs font-black cursor-pointer">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                        <span>Comenzar Recorrido en Paso 1</span>
+                    </button>
+                </div>
+            </article>
         </section>
     </main>
 
@@ -1593,6 +1839,7 @@
         let catalogCategoryFilter = 'ALL';
         let catalogStatusFilter = 'ALL';
         let auditStatusFilter = 'ALL';
+        let guideRoleFilter = 'ALL';
 
         let activeCourseId = null;
         let activeModuleIndex = 0;
@@ -1648,6 +1895,7 @@
             appState = createFreshState();
             saveState();
             if (activeCourseId) exitCoursePlayer();
+            prefillNextWorkerCode();
             renderAllViews();
             showToast('Datos de demostración restablecidos en localStorage.', 'cyan');
         }
@@ -1903,32 +2151,14 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (err) {
-                console.warn('Error guardando en localStorage:', err);
-            }
-        }
-
-        function resetDemoState() {
-            localStorage.removeItem(STORAGE_KEY);
-            appState = createFreshState();
-            saveState();
-            if (activeCourseId) exitCoursePlayer();
-            prefillNextWorkerCode();
-            renderAllViews();
-            showToast('Datos de demostración restablecidos en localStorage.', 'cyan');
-        }
-
         // =====================================================================
-        // NAVEGACIÓN ENTRE 4 MODOS
+        // NAVEGACIÓN ENTRE 5 MODOS (RESPONSIVO MÓVIL Y ESCRITORIO)
         // =====================================================================
         function switchMode(mode) {
             currentMode = mode;
             stopVideoPlayback();
 
-            const modes = ['worker', 'control', 'studio', 'hr'];
+            const modes = ['worker', 'control', 'studio', 'hr', 'guide'];
             modes.forEach(m => {
                 document.getElementById(`mode-${m}`).classList.toggle('hidden', m !== mode);
             });
@@ -1937,25 +2167,30 @@
             const btnControl = document.getElementById('btn-mode-control');
             const btnStudio = document.getElementById('btn-mode-studio');
             const btnHr = document.getElementById('btn-mode-hr');
+            const btnGuide = document.getElementById('btn-mode-guide');
             const pill = document.getElementById('active-mode-pill');
 
-            const inactiveStyle = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+            const inactiveBase = 'flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap';
 
             btnWorker.className = mode === 'worker'
-                ? 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-600 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-pointer'
-                : inactiveStyle;
+                ? 'flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-600 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-pointer whitespace-nowrap'
+                : inactiveBase;
 
             btnControl.className = mode === 'control'
-                ? 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-pink-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.25)] transition-all cursor-pointer'
-                : inactiveStyle;
+                ? 'flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-pink-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.25)] transition-all cursor-pointer whitespace-nowrap'
+                : inactiveBase;
 
             btnStudio.className = mode === 'studio'
-                ? 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-pink-600 text-white shadow-[0_0_15px_rgba(236,72,153,0.3)] transition-all cursor-pointer'
-                : inactiveStyle;
+                ? 'flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-pink-600 text-white shadow-[0_0_15px_rgba(236,72,153,0.3)] transition-all cursor-pointer whitespace-nowrap'
+                : inactiveBase;
 
             btnHr.className = mode === 'hr'
-                ? 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all cursor-pointer'
-                : inactiveStyle;
+                ? 'flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all cursor-pointer whitespace-nowrap'
+                : inactiveBase;
+
+            btnGuide.className = mode === 'guide'
+                ? 'col-span-2 sm:col-span-1 flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 shadow-[0_0_15px_rgba(251,191,36,0.3)] transition-all cursor-pointer whitespace-nowrap'
+                : `col-span-2 sm:col-span-1 ${inactiveBase}`;
 
             if (mode === 'worker') {
                 pill.textContent = 'Modo: Academia Trabajador';
@@ -1968,13 +2203,42 @@
             } else if (mode === 'studio') {
                 pill.textContent = 'Modo: Studio & Diagnóstico DNC';
                 renderAdminPublishedList();
-            } else {
+            } else if (mode === 'hr') {
                 pill.textContent = 'Modo: Ficha Trabajadores & ERP';
                 syncCompanySelectors();
                 renderHrDirectoryTable();
+            } else {
+                pill.textContent = 'Modo: Tutorial y Guía de Uso';
+                filterGuideCards();
             }
 
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             lucide.createIcons();
+        }
+
+        // =====================================================================
+        // FILTROS DEL TUTORIAL INTERACTIVO (MODO 5)
+        // =====================================================================
+        function setGuideRoleFilter(role) {
+            guideRoleFilter = role;
+            document.querySelectorAll('.grole-btn').forEach(btn => {
+                btn.className = 'grole-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-[#090d16] text-slate-300 hover:text-white border border-slate-800 whitespace-nowrap cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`grole-${role}`);
+            if (activeBtn) {
+                activeBtn.className = 'grole-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40 whitespace-nowrap cursor-pointer';
+            }
+            filterGuideCards();
+        }
+
+        function filterGuideCards() {
+            const q = (document.getElementById('guide-search-input')?.value || '').trim().toLowerCase();
+            document.querySelectorAll('.guide-card').forEach(card => {
+                const roles = (card.getAttribute('data-role') || '').split(/\s+/);
+                const matchRole = guideRoleFilter === 'ALL' || roles.includes(guideRoleFilter);
+                const matchText = !q || card.textContent.toLowerCase().includes(q);
+                card.classList.toggle('hidden', !(matchRole && matchText));
+            });
         }
 
         // =====================================================================
@@ -2564,7 +2828,6 @@
             document.getElementById('kpi-gap-delta').textContent = `+${delta} pts`;
             document.getElementById('kpi-gap-detail').textContent = `Pre: ${avgPre}% → Post: ${avgPost}%`;
 
-            // Franquicia SENCE en CLP (con puntos de miles, sin decimales)
             const periodFactor = period === 'Y2026' ? 2.2 : (period === 'M12-2026' ? 0.5 : 1);
             const senceClp = Math.round((3200000 + approvedCount * 410000 + appState.courses.length * 180000) * periodFactor);
             const totalHours = Math.round((420 + approvedCount * 48 + appState.courses.length * 36) * periodFactor);
@@ -2682,10 +2945,10 @@
         function setAuditStatusFilter(st) {
             auditStatusFilter = st;
             document.querySelectorAll('.aud-tab').forEach(b => {
-                b.className = 'aud-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer';
+                b.className = 'aud-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer whitespace-nowrap';
             });
             const active = document.getElementById(`aud-${st}`);
-            if (active) active.className = 'aud-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 cursor-pointer';
+            if (active) active.className = 'aud-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 cursor-pointer whitespace-nowrap';
             renderAuditTable();
         }
 
@@ -3330,3 +3593,10 @@
     </script>
 </body>
 </html>
+```
+
+He integrado el **Tutorial y Guía Paso a Paso** directamente en la aplicación (`plataforma_lms_academia_laboral.html`) y lo agregué al menú principal como **`Tutorial / Guía`**, optimizando toda la barra de navegación y las tarjetas para pantallas móviles y de escritorio.
+
+### Mejoras agregadas:
+* **Menú Responsivo Móvil:** La barra de navegación superior ahora se adapta automáticamente en celulares (cuadrícula de 2 columnas con el botón `Tutorial / Guía` destacado a ancho completo en móvil y en línea en pantallas medianas/grandes).
+* **Vista Interactiva `Tutorial / Guía` (`mode-guide`):** Incluye buscador en tiempo real, filtros por perfil (*Todos los Perfiles, Trabajadores, RR.HH. y Gerencia, Studio y DNC, Contabilidad y ERP*) y botones de acceso directo para saltar desde cualquier explicación a la pantalla correspondiente de la plataforma.
